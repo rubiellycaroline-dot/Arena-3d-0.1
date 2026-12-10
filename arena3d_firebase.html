@@ -465,7 +465,7 @@ function mpTick(dt){
 function mpStart(){if(!mpMode)Object.keys(remotes).forEach(dropRemote);fireN=0;t0=Date.now();mpSend()}
 function mpIdle(){mpSend()}
 /* ===== Rede (Firebase Realtime Database): cada jogador grava seu estado em arena3d/<sala>/players/<id> ===== */
-var FB_URL='https://arena-89a75-default-rtdb.firebaseio.com',MAX_PLAYERS=8,STALE=15000;
+var FB_URL='https://arena-89a75-default-rtdb.firebaseio.com',ROOM_NAME='arena',MAX_PLAYERS=8,STALE=15000;
 var net=(function(){
   var pres={},myP={},myId=null,db=null,myRef=null,plRef=null,subs=[],nt=0,prom=null,off=0,raw={};
   function list(){return Object.keys(pres).map(function(id){return{peer:id,kind:'viewer',isMe:id===myId,sameTab:id===myId,guest:false,presence:pres[id]||{},updatedAt:0}})}
@@ -502,14 +502,15 @@ var net=(function(){
           setInterval(sendUp,5000);
           sendUp();
           done=true;clearTimeout(to);ok(api);notify();
-        }).catch(function(e){fail(e&&e.code=='PERMISSION_DENIED'?'Sem permissão no banco. Ajuste as regras do Realtime Database.':undefined)});
-      }catch(e){fail()}
+        }).catch(function(e){fail(e&&e.code=='PERMISSION_DENIED'?'Sem permissão no banco. Ajuste as regras do Realtime Database.':(e&&e.message?'Erro do Firebase: '+e.message:'Não foi possível acessar o banco.'))});
+      }catch(e){fail(e&&e.message?'Erro ao iniciar: '+e.message:'Não foi possível iniciar a conexão.')}
     });return prom}}
 })();
 function mpFail(m){$('mp-t').textContent='Não foi possível conectar';$('mp-d').textContent=typeof m=='string'?m:'Verifique a internet e tente de novo.';$('b-mpgo').disabled=true}
 function openMP(){
   showPanel('m-mp');inLobby=true;mpT0=performance.now();$('b-mpgo').disabled=true;
   $('mp-t').textContent='Procurando jogadores…';$('mp-d').textContent='';$('mp-l').textContent='';
+  ROOM_NAME=mapId=='school'?'escola':'arena';
   if(room){$('b-mpgo').disabled=false;mpSend();mpRefresh();setTimeout(mpRefresh,2700);return}
   net.start().then(function(r){room=r;$('b-mpgo').disabled=false;r.onPeers(function(ch){peersNow=ch.peers;mpRefresh()});peersNow=r.peers();mpSend();mpRefresh();setTimeout(mpRefresh,2700)}).catch(function(e){mpFail(e)})}
 
