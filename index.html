@@ -141,26 +141,47 @@ function push(p,r){
 var dark=new T.MeshStandardMaterial({color:0x1c1f26,metalness:.8,roughness:.35}),box=new T.BoxGeometry(1,1,1);
 function part(g,m,sx,sy,sz,x,y,z,par){var o=new T.Mesh(g,m);o.scale.set(sx,sy,sz);o.position.set(x,y,z);par.add(o);return o}
 var gun=new T.Group(),muz=new T.Object3D(),fl=new T.Mesh(new T.PlaneGeometry(.4,.4),new T.MeshBasicMaterial({color:0xffd070,transparent:true,opacity:.95,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide})),fLight=new T.PointLight(0xffa040,0,9);
-var tan=new T.MeshStandardMaterial({color:0xb08a5c,metalness:.45,roughness:.5});part(box,tan,.09,.13,.36,0,0,0,gun);part(box,dark,.04,.018,.34,0,.075,-.02,gun);part(box,dark,.03,.035,.02,0,.1,.12,gun);part(box,dark,.075,.075,.28,0,-.04,-.4,gun);var bolt=part(box,dark,.03,.03,.06,.05,.02,-.06,gun);part(box,dark,.06,.15,.07,0,-.12,.13,gun).rotation.x=-.35;part(box,dark,.07,.1,.26,0,-.02,.3,gun);part(box,dark,.075,.17,.04,0,-.05,.43,gun);part(box,dark,.012,.04,.012,0,.085,-.82,gun);
-var br=new T.Mesh(new T.CylinderGeometry(.028,.028,.66,12),tan);br.rotation.x=Math.PI/2;br.position.set(0,.03,-.51);gun.add(br);var tb=new T.Mesh(new T.CylinderGeometry(.024,.024,.5,12),tan);tb.rotation.x=Math.PI/2;tb.position.set(0,-.03,-.42);gun.add(tb);
+var tan=new T.MeshStandardMaterial({color:0xa98b62,metalness:.05,roughness:.78}),gunM=new T.MeshStandardMaterial({color:0x4a4f57,metalness:.5,roughness:.45,emissive:0x0c0d10}),mrub=new T.MeshStandardMaterial({color:0x141517,roughness:.95}),chr=new T.MeshStandardMaterial({color:0xb9bec6,metalness:.85,roughness:.25}),hull=new T.MeshStandardMaterial({color:0xb3261e,roughness:.6}),gold=new T.MeshStandardMaterial({color:0xc9973f,metalness:.7,roughness:.3}),bore=new T.MeshBasicMaterial({color:0x050505}),fib=new T.MeshBasicMaterial({color:0xff3b1f});
+function cz(r1,r2,l,m,x,y,z,par,sg){var o=new T.Mesh(new T.CylinderGeometry(r1,r2,l,sg||14),m);o.rotation.x=Math.PI/2;o.position.set(x,y,z);par.add(o);return o}
+function cx(r,l,m,x,y,z,par){var o=new T.Mesh(new T.CylinderGeometry(r,r,l,10),m);o.rotation.z=Math.PI/2;o.position.set(x,y,z);par.add(o);return o}
+part(box,gunM,.07,.105,.34,0,.002,-.01,gun);part(box,gunM,.058,.02,.32,0,.062,-.01,gun);part(box,dark,.072,.005,.3,0,-.03,-.01,gun);part(box,gunM,.062,.05,.22,0,-.07,.03,gun);part(box,gunM,.066,.09,.03,0,-.005,.17,gun);
+part(box,bore,.04,.006,.12,0,-.096,-.06,gun);cz(.011,.011,.06,hull,0,-.088,-.065,gun,10);cz(.0115,.0115,.014,gold,0,-.088,-.028,gun,10);
+part(box,bore,.003,.038,.11,.036,.018,-.05,gun);cx(.005,.066,chr,0,-.07,-.03,gun);cx(.005,.066,chr,0,-.07,.1,gun);
+var bolt=new T.Group();bolt.position.set(0,.018,-.06);gun.add(bolt);part(box,chr,.004,.03,.07,.037,0,0,bolt);cx(.009,.035,chr,.055,0,.015,bolt);cx(.013,.014,chr,.075,0,.015,bolt);
+part(box,dark,.026,.012,.3,0,.078,-.01,gun);for(var gi=0;gi<11;gi++)part(box,gunM,.034,.006,.01,0,.087,-.145+gi*.027,gun);
+part(box,dark,.032,.014,.032,0,.096,.1,gun);part(box,dark,.007,.04,.026,.015,.115,.1,gun);part(box,dark,.007,.04,.026,-.015,.115,.1,gun);var gr=new T.Mesh(new T.TorusGeometry(.008,.0028,6,14),dark);gr.position.set(0,.114,.1);gun.add(gr);
+var br=cz(.021,.021,.67,gunM,0,.03,-.505,gun,16);cz(.026,.026,.03,gunM,0,.03,-.19,gun,16);cz(.023,.023,.02,gunM,0,.03,-.835,gun,16);cz(.012,.012,.004,bore,0,.03,-.846,gun,12);
+part(box,gunM,.03,.02,.05,0,.055,-.78,gun);part(box,dark,.006,.055,.012,0,.087,-.78,gun);part(box,fib,.007,.008,.008,0,.111,-.776,gun);part(box,gunM,.006,.035,.04,.016,.075,-.78,gun);part(box,gunM,.006,.035,.04,-.016,.075,-.78,gun);
+var tb=cz(.021,.021,.55,gunM,0,-.035,-.44,gun,14);cz(.025,.023,.045,gunM,0,-.035,-.735,gun,14);var sw=new T.Mesh(new T.TorusGeometry(.012,.003,6,12),chr);sw.rotation.y=Math.PI/2;sw.position.set(0,-.068,-.74);gun.add(sw);part(box,gunM,.03,.09,.028,0,0,-.69,gun);
+cz(.038,.036,.36,tan,0,-.04,-.37,gun,16).scale.x=.92;part(box,tan,.066,.03,.36,0,-.005,-.37,gun);cz(.04,.04,.015,tan,0,-.04,-.553,gun,16).scale.x=.92;for(gi=0;gi<3;gi++){part(box,dark,.004,.006,.28,.035,-.028-gi*.016,-.38,gun);part(box,dark,.004,.006,.28,-.035,-.028-gi*.016,-.38,gun)}
+var tgG=new T.Group();tgG.position.set(0,-.095,.07);tgG.rotation.y=Math.PI/2;gun.add(tgG);var tgM=new T.Mesh(new T.TorusGeometry(.032,.006,6,14,Math.PI),gunM);tgM.rotation.z=Math.PI;tgG.add(tgM);part(box,chr,.008,.03,.008,0,-.11,.072,gun).rotation.x=.3;cx(.006,.072,mrub,0,-.075,.115,gun);
+var pgG=new T.Group();pgG.position.set(0,-.125,.135);pgG.rotation.x=-.35;gun.add(pgG);part(box,tan,.058,.15,.07,0,0,0,pgG);part(box,gunM,.062,.015,.074,0,-.08,0,pgG);for(gi=0;gi<4;gi++)part(box,dark,.061,.004,.045,0,.045-gi*.03,.006,pgG);
+cz(.02,.02,.26,gunM,0,0,.29,gun,12);part(box,tan,.058,.045,.24,0,.032,.32,gun);part(box,tan,.05,.035,.27,0,-.12,.31,gun).rotation.x=-.3;part(box,tan,.064,.19,.035,0,-.035,.43,gun);part(box,mrub,.07,.2,.03,0,-.035,.46,gun);
 muz.position.z=-.86;fl.position.z=-.05;fl.scale.set(2,2,1);fl.visible=false;muz.add(fl,fLight);gun.add(muz);var glove=new T.MeshStandardMaterial({color:0x22252b,roughness:.8}),sleeve=new T.MeshStandardMaterial({color:0x4a5240,roughness:.9}),skin=new T.MeshStandardMaterial({color:0xc99a7a,roughness:.8});function hand(parent,ry,sx){var h=new T.Group();parent.add(h);part(box,glove,.075,.05,.1,0,0,0,h);part(box,glove,.08,.035,.06,0,-.03,-.03,h);part(box,glove,.025,.04,.07,.05,.02,-.01,h);part(box,skin,.06,.04,.03,0,-.005,.065,h);var s=part(box,sleeve,.08,.08,.5,sx,-.06,.33,h);s.rotation.x=.25;s.rotation.y=ry;return h}
 var rh=hand(gun,.1,.01);rh.position.set(0,-.14,.14);rh.rotation.x=-.2;var lh=hand(gun,-.5,-.12),HF=[0,-.07,-.4],HP=[.1,-.24,-.12],HT=[.075,-.04,-.02],HB=[.075,0,-.1];lh.position.set(HF[0],HF[1],HF[2]);
 function lp(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+var lsh=new T.Group();lsh.position.set(0,.04,-.05);lh.add(lsh);cz(.011,.011,.06,hull,0,0,0,lsh,8);cz(.0115,.0115,.014,gold,0,0,.035,lsh,8);lsh.visible=false;
+var gT=0,lYaw=0,lPitch=0,swY=0,swP=0,rollD=0,hullG=new T.CylinderGeometry(.011,.011,.06,8),hbG=new T.CylinderGeometry(.0115,.0115,.014,8);
+function ejHull(){var g=new T.Group(),h=new T.Mesh(hullG,hull),b=new T.Mesh(hbG,gold);b.position.y=.035;g.add(h,b);var p=new T.Vector3(.045,.018,-.05);gun.localToWorld(p);g.position.copy(p);var q=new T.Quaternion();cam.getWorldQuaternion(q);g.v=new T.Vector3(2.2+Math.random()*.8,1.6+Math.random()*.6,.6).applyQuaternion(q);g.sp=new T.Vector3(8+Math.random()*6,0,10);g.life=1.4;scene.add(g);parts.push(g)}
+function rkCurve(){var t=1-recoil;return recoil<=0?[0,0]:[t<.07?t/.07:Math.pow(1-(t-.07)/.93,2.4),Math.sin(t*Math.PI*2.2)*(1-t)*.25]}
 gun.position.set(.22,-.2,-.45);cam.add(gun);
 var rv=new T.Group(),steel=new T.MeshStandardMaterial({color:0xd8dde4,metalness:.55,roughness:.22,emissive:0x1c1f24}),rub=new T.MeshStandardMaterial({color:0x17181a,roughness:.95}),brass=new T.MeshStandardMaterial({color:0xd9a441,metalness:.6,roughness:.35,emissive:0x2a1a05}),wi=0,nw=0,swT=0,mags=[6,6],hc=1,cylT=0,cylB=0,ejD=0,rnd=[],caseG=new T.CylinderGeometry(.011,.011,.05,8);
-part(box,steel,.05,.12,.2,0,0,-.02,rv);part(box,steel,.045,.03,.18,0,.115,-.05,rv);
-var rbr=new T.Mesh(new T.CylinderGeometry(.024,.027,.44,16),steel);rbr.rotation.x=Math.PI/2;rbr.position.set(0,.085,-.33);rv.add(rbr);
-part(box,steel,.04,.045,.42,0,.045,-.33,rv);part(box,steel,.022,.016,.44,0,.115,-.33,rv);
-for(var ri=0;ri<4;ri++)part(box,dark,.024,.004,.045,0,.124,-.2-ri*.1,rv);
-part(box,dark,.004,.006,.34,.021,.045,-.33,rv);part(box,dark,.004,.006,.34,-.021,.045,-.33,rv);
-part(box,dark,.014,.02,.03,0,.135,.04,rv);part(box,new T.MeshBasicMaterial({color:0xff5a1a}),.008,.024,.016,0,.135,-.54,rv);
-var crane=new T.Group();crane.position.set(0,.03,-.06);rv.add(crane);var cyl=new T.Group();cyl.position.y=.055;crane.add(cyl);
-var cmh=new T.Mesh(new T.CylinderGeometry(.056,.056,.13,18),steel);cmh.rotation.x=Math.PI/2;cyl.add(cmh);
-for(ri=0;ri<6;ri++){var ra=ri*Math.PI/3;part(box,dark,.014,.014,.1,Math.cos(ra+.52)*.054,Math.sin(ra+.52)*.054,0,cyl);var rc=new T.Mesh(caseG,brass);rc.rotation.x=Math.PI/2;rc.position.set(Math.cos(ra)*.033,Math.sin(ra)*.033,.045);cyl.add(rc);rnd.push(rc)}
-var hmr=new T.Group();hmr.position.set(0,.09,.09);rv.add(hmr);part(box,steel,.016,.06,.022,0,.025,0,hmr);part(box,dark,.022,.012,.04,0,.055,.018,hmr);
-var tgd=new T.Group();tgd.position.set(0,-.065,0);tgd.rotation.y=Math.PI/2;rv.add(tgd);var tgm=new T.Mesh(new T.TorusGeometry(.035,.007,6,14,Math.PI),steel);tgm.rotation.z=Math.PI;tgd.add(tgm);
-part(box,steel,.01,.035,.01,0,-.075,.005,rv).rotation.x=.3;part(box,steel,.052,.04,.05,0,-.06,.1,rv);
-var grp=part(box,rub,.05,.17,.075,0,-.14,.13,rv);grp.rotation.x=-.3;for(ri=0;ri<3;ri++)part(box,rub,.054,.012,.02,0,-.1-ri*.04,.085+ri*.012,rv);
+var stD=new T.MeshStandardMaterial({color:0x9aa0a8,metalness:.6,roughness:.3}),orng=new T.MeshBasicMaterial({color:0xff6a1a}),ri;
+part(box,steel,.05,.022,.2,0,.118,-.04,rv);part(box,steel,.05,.03,.17,0,-.017,-.05,rv);part(box,steel,.062,.135,.035,0,.048,.025,rv);part(box,steel,.05,.11,.03,0,.06,-.137,rv);part(box,steel,.046,.1,.07,0,.05,.075,rv);
+part(box,dark,.032,.014,.028,0,.136,.035,rv);part(box,dark,.011,.012,.028,.0105,.148,.035,rv);part(box,dark,.011,.012,.028,-.0105,.148,.035,rv);
+var rbr=cz(.022,.022,.415,steel,0,.085,-.3525,rv,18);cz(.026,.026,.02,steel,0,.085,-.155,rv,18);cz(.012,.012,.004,bore,0,.085,-.561,rv,12);
+part(box,steel,.03,.026,.415,0,.11,-.3525,rv);part(box,stD,.02,.002,.4,0,.1235,-.35,rv);for(ri=0;ri<4;ri++)part(box,bore,.032,.01,.035,0,.11,-.21-ri*.09,rv);
+part(box,steel,.008,.03,.035,0,.135,-.53,rv);part(box,orng,.009,.012,.014,0,.144,-.527,rv);
+part(box,steel,.038,.052,.405,0,.048,-.3575,rv);part(box,bore,.04,.014,.075,0,.052,-.18,rv);part(box,stD,.041,.006,.07,0,.052,-.18,rv);part(box,steel,.042,.014,.008,0,.052,-.165,rv);part(box,steel,.042,.014,.008,0,.052,-.195,rv);
+var ecv=document.createElement('canvas');ecv.width=256;ecv.height=48;var ecx=ecv.getContext('2d');ecx.fillStyle='#3a3f46';ecx.font='italic bold 34px sans-serif';ecx.textBaseline='middle';ecx.fillText('ANACONDA',8,26);var eng=new T.Mesh(new T.PlaneGeometry(.1,.019),new T.MeshBasicMaterial({map:new T.CanvasTexture(ecv),transparent:true,depthWrite:false}));eng.rotation.y=-Math.PI/2;eng.position.set(-.0196,.064,-.29);rv.add(eng);
+var crane=new T.Group();crane.position.set(-.035,-.005,-.06);rv.add(crane);var cyl=new T.Group();cyl.position.set(.035,.057,0);crane.add(cyl);
+var cmh=cz(.055,.055,.13,steel,0,0,0,cyl,24);cz(.055,.048,.012,steel,0,0,-.071,cyl,24);cz(.05,.055,.01,steel,0,0,.07,cyl,24);cz(.012,.012,.012,stD,0,0,.074,cyl,10);cz(.0055,.0055,.08,stD,0,0,-.1,cyl,8);
+for(ri=0;ri<6;ri++){var ra=Math.PI/2+ri*Math.PI/3,fa=ra+Math.PI/6;part(box,stD,.012,.02,.085,Math.cos(fa)*.05,Math.sin(fa)*.05,-.005,cyl).rotation.z=fa;cz(.013,.013,.004,bore,Math.cos(ra)*.033,Math.sin(ra)*.033,-.0775,cyl,12);var rc=new T.Mesh(caseG,brass);rc.rotation.x=Math.PI/2;rc.position.set(Math.cos(ra)*.033,Math.sin(ra)*.033,.045);cyl.add(rc);rnd.push(rc)}
+part(box,stD,.008,.018,.03,-.033,.065,.045,rv);
+var hmr=new T.Group();hmr.position.set(0,.1,.085);rv.add(hmr);part(box,steel,.014,.05,.024,0,.022,0,hmr);part(box,steel,.018,.014,.04,0,.05,.018,hmr).rotation.x=-.3;part(box,dark,.019,.004,.03,0,.058,.02,hmr).rotation.x=-.3;
+var tgd=new T.Group();tgd.position.set(0,-.03,.02);tgd.rotation.y=Math.PI/2;rv.add(tgd);var tgm=new T.Mesh(new T.TorusGeometry(.034,.006,6,16,Math.PI),steel);tgm.rotation.z=Math.PI;tgd.add(tgm);
+part(box,steel,.009,.03,.01,0,-.042,.012,rv).rotation.x=.25;part(box,steel,.009,.016,.01,0,-.062,.02,rv).rotation.x=.7;part(box,steel,.044,.035,.05,0,.06,.115,rv).rotation.x=-.4;
+part(box,steel,.044,.03,.11,0,-.028,.075,rv);var gG=new T.Group();gG.position.set(0,-.092,.13);gG.rotation.x=-.32;rv.add(gG);part(box,rub,.05,.16,.07,0,0,0,gG);cx(.035,.05,rub,0,-.08,0,gG);for(ri=0;ri<3;ri++)cx(.014,.052,rub,0,.035-ri*.042,-.035,gG);part(box,rub,.052,.02,.06,0,-.098,.005,gG);
 var rhR=hand(rv,.1,.01);rhR.position.set(0,-.13,.15);rhR.rotation.x=-.2;var LR0=[-.035,-.15,.1],LC=[-.08,0,-.06],LL=[-.14,-.26,.05],LH=[-.01,.06,.13],lhR=hand(rv,-.4,-.1);lhR.position.set(LR0[0],LR0[1],LR0[2]);
 var sl=new T.Group();sl.position.set(0,.06,-.05);lhR.add(sl);part(box,dark,.05,.05,.03,0,0,.03,sl);for(ri=0;ri<6;ri++){var sc2=new T.Mesh(caseG,brass);sc2.rotation.x=Math.PI/2;sc2.position.set(Math.cos(ri*1.047)*.033,Math.sin(ri*1.047)*.033,-.01);sl.add(sc2)}sl.visible=false;
 rv.position.set(.17,-.17,-.42);rv.visible=false;cam.add(rv);try{fixMat(rv)}catch(e){}
@@ -219,7 +240,7 @@ var keys={w:0,a:0,s:0,d:0,sp:0},stick={x:0,y:0,id:null,ox:0,oy:0},lookId=null,lx
 function banner(t){var b=$('bn');b.textContent=t;b.style.opacity=1;setTimeout(function(){b.style.opacity=0},1400)}
 function nextWave(){if(mpClient())return;W++;banner('Onda '+W);var n=Math.min(2+W*2,14)+Math.min(8,2*remN());for(var i=0;i<n;i++){var x,z;do{x=(Math.random()*2-1)*(A-1);z=(Math.random()*2-1)*(A-1)}while(Math.hypot(x-P.x,z-P.z)<14||inBox(x,z)||nearRemote(x,z));mkEnemy(x,z,W)}}
 function shoot(){
-  if(cd>0||state!='play'||reloadT>0||swT>0)return;if(mag<=0){reload();return}mag--;fireN++;cd=wi?.6:.5;recoil=1;flash=.07;shotSnd();if(wi){cylB=cylT;cylT-=Math.PI/3;hc=0;snd(90,.35,'square')}else setTimeout(shellDrop,380);if(mag<=0)setTimeout(reload,450);
+  if(cd>0||state!='play'||reloadT>0||swT>0)return;if(mag<=0){reload();return}mag--;fireN++;cd=wi?.6:.5;recoil=1;rollD=Math.random()-.5;flash=.07;shotSnd();if(wi){cylB=cylT;cylT-=Math.PI/3;hc=0;snd(90,.35,'square')}else{setTimeout(ejHull,60);setTimeout(shellDrop,380)}if(mag<=0)setTimeout(reload,450);
   cam.updateMatrixWorld(true);for(var pi=0;pi<(wi?1:8);pi++){var spr=.14*(1-.6*ads);ray.setFromCamera({x:pi?(Math.random()-.5)*spr:0,y:pi?(Math.random()-.5)*spr:0},cam);
   var tg=solids.slice();ens.forEach(function(e){tg.push.apply(tg,e.meshes)});
   var h=ray.intersectObjects(tg)[0],end,mp=new T.Vector3();muz.getWorldPosition(mp);
@@ -340,7 +361,7 @@ function loop(){
   requestAnimationFrame(loop);var dt=Math.min(clock.getDelta(),.05);
   debris=debris.filter(function(n){var u=n.userData;u.life-=dt;u.v.y-=14*dt;n.position.addScaledVector(u.v,dt);n.rotation.x+=u.w.x*dt;n.rotation.y+=u.w.y*dt;n.rotation.z+=u.w.z*dt;if(n.position.y<.15){n.position.y=.15;u.v.y*=-.35;u.v.x*=.6;u.v.z*=.6;u.w.multiplyScalar(.6)}if(u.life<=0){scene.remove(n);return false}return true});
   corpses=corpses.filter(function(c){c.t+=dt;var k=Math.min(1,c.t/.6);c.g.rotation.x=-1.5*(1-Math.pow(1-k,3));if(c.t>3)c.g.position.y-=dt*1.5;if(c.t>4.5){scene.remove(c.g);return false}return true});
-  parts=parts.filter(function(s){s.life-=dt;if(s.v){s.v.y-=12*dt;s.position.addScaledVector(s.v,dt)}if(s.life<=0){scene.remove(s);return false}return true});
+  parts=parts.filter(function(s){s.life-=dt;if(s.v){s.v.y-=12*dt;s.position.addScaledVector(s.v,dt)}if(s.sp){s.rotation.x+=s.sp.x*dt;s.rotation.z+=s.sp.z*dt}if(s.life<=0){scene.remove(s);return false}return true});
   if(state=='menu')heroUpdate(dt);
   if(state=='play'){
     var mx=keys.d-keys.a+stick.x,mz=keys.w-keys.s-stick.y,l=Math.hypot(mx,mz);if(l>1){mx/=l;mz/=l}
@@ -353,7 +374,12 @@ function loop(){
     if(P.hp<=0)over();
   }
   cam.position.set(P.x,1.7+Math.sin(bob)*.04,P.z);cam.rotation.set(pitch,yaw,0);
-  ads+=((adsOn?1:0)-ads)*Math.min(1,dt*12);cam.fov=72-ads*24;cam.updateProjectionMatrix();recoil=Math.max(0,recoil-dt*3.2);var rp=reloadT>0?1-reloadT/reloadTot:0,dn=reloadT<=0?0:Math.min(1,(reloadTot-reloadT)/.2,reloadT/.25);gun.position.z=-.45+recoil*.14;gun.position.y=-.2+ads*.1-dn*.17+(rp>.15&&rp<.85?Math.abs(Math.sin(rp*Math.PI*8))*.02:0);gun.rotation.x=recoil*.16+dn*.35;gun.rotation.z=dn*.55;gun.rotation.y=-dn*.3;bolt.position.z=-.06+Math.sin((1-recoil)*Math.PI)*.1+(reloadT>0&&reloadTot-reloadT>.3+reloadN*.4?Math.sin(Math.min(1,(reloadTot-reloadT-.3-reloadN*.4)/.4)*Math.PI)*.1:0);var tg=HF;if(reloadT>0){var el=reloadTot-reloadT,t1=.3+reloadN*.4;if(el<.3)tg=lp(HF,HP,el/.3);else if(el<t1){var f=((el-.3)/.4)%1;tg=f<.5?lp(HP,HT,f*2):lp(HT,HP,(f-.5)*2)}else if(el<t1+.2)tg=lp(HT,HB,(el-t1)/.2);else tg=lp(HB,HF,Math.min(1,(el-t1-.2)/.2))}lh.position.set(tg[0],tg[1],tg[2]);gun.position.x=(.22+Math.cos(bob*.5)*.01)*(1-ads);
+  ads+=((adsOn?1:0)-ads)*Math.min(1,dt*12);cam.fov=72-ads*24;cam.updateProjectionMatrix();recoil=Math.max(0,recoil-dt*3.2);gT+=dt;var rk=rkCurve(),ku=rk[0],ko=rk[1],brth=Math.sin(gT*1.6)*(1-ads*.8),dY=yaw-lYaw,dP=pitch-lPitch,idt=1/Math.max(dt,.001);lYaw=yaw;lPitch=pitch;if(Math.abs(dY)>1)dY=0;if(Math.abs(dP)>1)dP=0;swY+=(Math.max(-.07,Math.min(.07,dY*idt*.02))-swY)*Math.min(1,dt*9);swP+=(Math.max(-.05,Math.min(.05,dP*idt*.02))-swP)*Math.min(1,dt*9);cam.rotation.x=pitch+ku*(wi?.035:.028);
+  var dn=reloadT<=0?0:Math.min(1,(reloadTot-reloadT)/.2,reloadT/.25),tg=HF,insK=0,bj=0,shV=false,boltR=0,rt=1-recoil,bk=recoil<=0?0:rt<.05?rt/.05:Math.max(0,1-(rt-.05)/.1);
+  if(reloadT>0){var el=reloadTot-reloadT,t1=.3+reloadN*.4;if(el<.3)tg=lp(HF,HP,el/.3);else if(el<t1){var f=((el-.3)/.4)%1;tg=f<.5?lp(HP,HT,f*2):lp(HT,HP,(f-.5)*2);shV=f<.5;insK=f>.4&&f<.65?Math.sin((f-.4)/.25*Math.PI):0}else if(el<t1+.2)tg=lp(HT,HB,(el-t1)/.2);else tg=lp(HB,HF,Math.min(1,(el-t1-.2)/.2));if(el>t1)boltR=Math.sin(Math.min(1,(el-t1)/.4)*Math.PI);if(el>t1+.28)bj=Math.sin(Math.min(1,(el-t1-.28)/.12)*Math.PI)}
+  lsh.visible=shV&&!wi;bolt.position.z=-.06+bk*.09+boltR*.1;lh.position.set(tg[0],tg[1],tg[2]);
+  gun.position.set((.22+Math.cos(bob*.5)*.01)*(1-ads)+swY*.12,-.2+ads*.086-dn*.17+ku*.012+insK*.01+brth*.003,-.45+ku*.17-ko*.03+insK*.012);
+  gun.rotation.set(ku*.22+ko*.06+dn*.35-swP+insK*.04-bj*.05+brth*.004,-dn*.3-swY,dn*.55+ku*rollD*.08+swY*.4);
   var sd=0;if(swT>0){swT-=dt;if(swT<=.25&&wi!=nw)doSw();if(swT<0)swT=0;sd=swT>.25?(.5-swT)/.25:swT/.25}
   if(!wi&&sd){gun.position.y-=sd*.35;gun.rotation.x-=sd*.7}
   if(wi){var inR=reloadT>0,el=inR?reloadTot-reloadT:9,sm=function(a,b){return Math.max(0,Math.min(1,(el-a)/(b-a)))},ks=0,kx=0,co=0,lt=LR0;
@@ -361,7 +387,7 @@ function loop(){
       lt=el<.45?lp(LR0,LC,sm(0,.25)):el<.85?lp(LC,LL,sm(.45,.8)):el<1.5?lp(LL,LC,sm(.85,1.35)):lp(LC,LR0,sm(1.75,2.1));sl.visible=el>.8&&el<1.45}
     else{sl.visible=false;if(cd<.4&&hc<1){hc=Math.min(1,hc+dt*4.5);if(hc>=1)snd(1100,.03)}if(hc<1)lt=lp(LR0,LH,Math.sin(hc*Math.PI))}
     rnd.forEach(function(r){r.visible=!(inR&&el>.62&&el<1.45)});crane.rotation.z=co*1.25;hmr.rotation.x=hc*.9;cyl.rotation.z=cylB+(cylT-cylB)*hc+(inR?co*sm(.6,.75)*6:0);
-    rv.position.set((.17+Math.cos(bob*.5)*.01)*(1-ads),-.17+ads*.02-sd*.35+recoil*.03,-.42+recoil*.09);rv.rotation.set(recoil*.55+kx-sd*.7+ks*.2,-ks*.25,ks*.7);lhR.position.set(lt[0],lt[1],lt[2])}
+    rv.position.set((.17+Math.cos(bob*.5)*.01)*(1-ads)+swY*.12,-.17+ads*.02-sd*.35+ku*.035+brth*.003,-.42+ku*.1-ko*.02);rv.rotation.set(ku*.6+ko*.12+kx-sd*.7+ks*.2-swP+brth*.004,-ks*.25-swY,ks*.7+ku*rollD*.1+swY*.4);lhR.position.set(lt[0],lt[1],lt[2])}
 
   flash-=dt;fl.visible=flash>0;fLight.intensity=flash>0?4:0;fl.rotation.z=Math.random()*6;
   hurt=Math.max(0,hurt-dt*1.5);$('hurt').style.opacity=hurt;hm=Math.max(0,hm-dt);$('hm').style.opacity=hm>0?1:0;
