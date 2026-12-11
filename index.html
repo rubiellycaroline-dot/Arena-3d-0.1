@@ -492,6 +492,17 @@ function mpStart(){if(!mpMode)Object.keys(remotes).forEach(dropRemote);fireN=0;t
 function mpIdle(){mpSend()}
 /* ===== Rede (Firebase Realtime Database): cada jogador grava seu estado em arena3d/<sala>/players/<id> ===== */
 var FB_URL='https://arena-89a75-default-rtdb.firebaseio.com',ROOM_NAME='arena',MAX_PLAYERS=8,STALE=15000;
+function loadSdk(cb){
+  if(window.firebase&&firebase.database){cb(true);return}
+  var V='9.23.0',srcs=[
+    ['https://www.gstatic.com/firebasejs/'+V+'/firebase-app-compat.js','https://www.gstatic.com/firebasejs/'+V+'/firebase-database-compat.js'],
+    ['https://cdnjs.cloudflare.com/ajax/libs/firebase/'+V+'/firebase-app-compat.min.js','https://cdnjs.cloudflare.com/ajax/libs/firebase/'+V+'/firebase-database-compat.min.js'],
+    ['https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-app-compat.js','https://cdn.jsdelivr.net/npm/firebase@'+V+'/firebase-database-compat.js']];
+  function ld(u,f){var e=document.createElement('script');e.src=u;e.onload=function(){f(true)};e.onerror=function(){f(false)};document.head.appendChild(e)}
+  function tryN(i){if(window.firebase&&firebase.database){cb(true);return}
+    if(i>=srcs.length){cb(false);return}
+    ld(srcs[i][0],function(a){if(!a){tryN(i+1);return}ld(srcs[i][1],function(b){if(b&&window.firebase&&firebase.database)cb(true);else tryN(i+1)})})}
+  tryN(0)}
 var net=(function(){
   var pres={},myP={},myId=null,db=null,myRef=null,plRef=null,subs=[],nt=0,prom=null,off=0,raw={};
   function list(){return Object.keys(pres).map(function(id){return{peer:id,kind:'viewer',isMe:id===myId,sameTab:id===myId,guest:false,presence:pres[id]||{},updatedAt:0}})}
@@ -507,15 +518,17 @@ var net=(function(){
     onPeers:function(f){subs.push(f);notify();return function(){var i=subs.indexOf(f);if(i>=0)subs.splice(i,1)}}};
   return{start:function(){if(prom)return prom;
     prom=new Promise(function(ok,bad){
-      var done=false,to=setTimeout(function(){if(!done){done=true;prom=null;bad()}},12000);
+      var done=false,to=setTimeout(function(){if(!done){done=true;prom=null;bad('Tempo esgotado (25s) ao falar com o banco. Confira a rede e se o Realtime Database existe.')}},25000);
       function fail(m){if(done)return;done=true;clearTimeout(to);prom=null;bad(m)}
+      loadSdk(function(okk){
+      if(!okk){fail('Não foi possível carregar o Firebase (bibliotecas bloqueadas). Desative bloqueador de anúncios/DNS privado ou troque de rede.');return}
       try{
-        if(!window.firebase){fail('Não foi possível carregar o Firebase.');return}
         if(!firebase.apps.length)firebase.initializeApp({databaseURL:FB_URL});
         db=firebase.database();
         db.ref('.info/serverTimeOffset').on('value',function(s){off=+s.val()||0});
+        var offP=db.ref('.info/serverTimeOffset').once('value').then(function(s){off=+s.val()||0}).catch(function(){});
         plRef=db.ref('arena3d/'+ROOM_NAME+'/players');
-        plRef.once('value').then(function(snap){
+        offP.then(function(){return plRef.once('value')}).then(function(snap){
           var now=Date.now()+off,n=0,stale=[];
           snap.forEach(function(c){var v=c.val();if(v&&now-(+v._u||0)<=STALE)n++;else stale.push(c.key)});
           if(n>=MAX_PLAYERS){fail('A sala está cheia (máximo de '+MAX_PLAYERS+' jogadores). Tente de novo daqui a pouco.');return}
@@ -530,6 +543,7 @@ var net=(function(){
           done=true;clearTimeout(to);ok(api);notify();
         }).catch(function(e){fail(e&&e.code=='PERMISSION_DENIED'?'Sem permissão no banco. Ajuste as regras do Realtime Database.':(e&&e.message?'Erro do Firebase: '+e.message:'Não foi possível acessar o banco.'))});
       }catch(e){fail(e&&e.message?'Erro ao iniciar: '+e.message:'Não foi possível iniciar a conexão.')}
+      });
     });return prom}}
 })();
 function mpFail(m){$('mp-t').textContent='Não foi possível conectar';$('mp-d').textContent=typeof m=='string'?m:'Verifique a internet e tente de novo.';$('b-mpgo').disabled=true}
